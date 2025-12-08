@@ -7,6 +7,14 @@ from torchvision.utils import make_grid
 import os
 
 
+# Color constants for consistent plotting
+PLOT_COLORS = {
+    'total_loss': 'b',
+    'recon_loss': 'g',
+    'kl_loss': 'r'
+}
+
+
 def save_checkpoint(model, optimizer, epoch, loss, filepath):
     """
     Save model checkpoint.
@@ -193,21 +201,24 @@ def plot_training_curves(train_losses, save_path=None):
     fig, axes = plt.subplots(1, 3, figsize=(15, 4))
     
     # Total loss
-    axes[0].plot(epochs, train_losses['total'], 'b-', linewidth=2)
+    axes[0].plot(epochs, train_losses['total'], 
+                 f"{PLOT_COLORS['total_loss']}-", linewidth=2)
     axes[0].set_xlabel('Epoch')
     axes[0].set_ylabel('Loss')
     axes[0].set_title('Total Loss')
     axes[0].grid(True, alpha=0.3)
     
     # Reconstruction loss
-    axes[1].plot(epochs, train_losses['recon'], 'g-', linewidth=2)
+    axes[1].plot(epochs, train_losses['recon'], 
+                 f"{PLOT_COLORS['recon_loss']}-", linewidth=2)
     axes[1].set_xlabel('Epoch')
     axes[1].set_ylabel('Loss')
     axes[1].set_title('Reconstruction Loss (BCE)')
     axes[1].grid(True, alpha=0.3)
     
     # KL divergence
-    axes[2].plot(epochs, train_losses['kl'], 'r-', linewidth=2)
+    axes[2].plot(epochs, train_losses['kl'], 
+                 f"{PLOT_COLORS['kl_loss']}-", linewidth=2)
     axes[2].set_xlabel('Epoch')
     axes[2].set_ylabel('Loss')
     axes[2].set_title('KL Divergence')

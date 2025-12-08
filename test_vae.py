@@ -9,6 +9,10 @@ import numpy as np
 from vae.models.vae_model import VAE, vae_loss
 
 
+# Test constants
+FLOAT_TOLERANCE = 1e-5  # Relative tolerance for floating point comparisons
+
+
 def test_model_initialization():
     """Test that model initializes correctly."""
     print("Testing model initialization...")
@@ -146,7 +150,7 @@ def test_loss_function():
     assert kld.dim() == 0, "KLD should be scalar"
     
     # Check that total loss is sum of components
-    assert torch.isclose(total_loss, bce + kld, rtol=1e-5)
+    assert torch.isclose(total_loss, bce + kld, rtol=FLOAT_TOLERANCE)
     
     # Check that losses are non-negative
     assert total_loss >= 0

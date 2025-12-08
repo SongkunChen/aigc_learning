@@ -49,10 +49,16 @@ def generate_samples(model, device, num_samples=100, save_path='generated_sample
         grid_size = int(np.ceil(np.sqrt(num_samples)))
         fig, axes = plt.subplots(grid_size, grid_size, figsize=(12, 12))
         
+        # Ensure axes is always 2D array for consistent indexing
+        if grid_size == 1:
+            axes = np.array([[axes]])
+        elif axes.ndim == 1:
+            axes = axes.reshape(grid_size, 1)
+        
         for i in range(grid_size):
             for j in range(grid_size):
                 idx = i * grid_size + j
-                ax = axes[i, j] if grid_size > 1 else axes
+                ax = axes[i, j]
                 
                 if idx < num_samples:
                     ax.imshow(samples[idx].view(28, 28), cmap='gray')
