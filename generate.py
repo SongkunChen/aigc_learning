@@ -47,13 +47,7 @@ def generate_samples(model, device, num_samples=100, save_path='generated_sample
         
         # Create grid visualization
         grid_size = int(np.ceil(np.sqrt(num_samples)))
-        fig, axes = plt.subplots(grid_size, grid_size, figsize=(12, 12))
-        
-        # Ensure axes is always 2D array for consistent indexing
-        if grid_size == 1:
-            axes = np.array([[axes]])
-        elif axes.ndim == 1:
-            axes = axes.reshape(grid_size, 1)
+        fig, axes = plt.subplots(grid_size, grid_size, figsize=(12, 12), squeeze=False)
         
         for i in range(grid_size):
             for j in range(grid_size):

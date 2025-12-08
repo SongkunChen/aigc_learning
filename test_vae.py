@@ -10,7 +10,7 @@ from vae.models.vae_model import VAE, vae_loss
 
 
 # Test constants
-FLOAT_TOLERANCE = 1e-5  # Relative tolerance for floating point comparisons
+FLOAT_TOLERANCE = 1e-5  # Relative tolerance (rtol) for torch.isclose() comparisons
 
 
 def test_model_initialization():

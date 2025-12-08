@@ -9,9 +9,9 @@ import os
 
 # Color constants for consistent plotting
 PLOT_COLORS = {
-    'total_loss': 'b',
-    'recon_loss': 'g',
-    'kl_loss': 'r'
+    'total_loss': 'blue',
+    'recon_loss': 'green',
+    'kl_loss': 'red'
 }
 
 
